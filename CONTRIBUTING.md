@@ -4,21 +4,18 @@ Thanks for your interest in contributing to `ansible-security`.
 
 ## Development setup
 
-Install the development tooling (Ansible, linting, molecule) in a virtual
-environment:
+Use the Python version listed in this repository's CI workflow. Keep tools and
+project dependencies inside a virtual environment; this avoids system Python
+installation restrictions.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-```
-
-Install pre-commit hooks (used by CI and recommended for local work):
-
-```sh
-python3 -m pip install pre-commit
-pre-commit install
-pre-commit run --all-files
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements-dev.txt
+uv pip install -r requirements.txt
+ansible-galaxy collection install -r requirements.yml
+prek install
 ```
 
 ## Making changes
@@ -32,14 +29,21 @@ pre-commit run --all-files
    - keep tasks idempotent and prefer modules over `command`/`shell`.
 3. Run the checks locally:
    ```sh
-   pre-commit run --all-files
+   prek run --all-files
    ```
 4. Test against the supported platforms:
+
    ```sh
    molecule test -s ubuntu2404
    molecule test -s ubuntu2604
    ```
+
    (requires Docker; systemd-enabled Ubuntu 24.04 and 26.04 images are used)
+
+   A `default` alias points to this role's newest supported Ubuntu scenario. Bare
+   `molecule test` runs that scenario; pass `-s <scenario>` to choose another. CI
+   runs every supported scenario.
+
 5. Open a pull request against `main` and describe what changed and why.
 
 ## Commit messages

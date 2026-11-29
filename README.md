@@ -1,6 +1,6 @@
 # Security
 
-[![Ansible Lint](https://github.com/MVladislav/ansible-security/actions/workflows/ansible-lint.yml/badge.svg)](https://github.com/MVladislav/ansible-security/actions/workflows/ansible-lint.yml)
+[![Quality checks](https://github.com/MVladislav/ansible-security/actions/workflows/quality.yml/badge.svg)](https://github.com/MVladislav/ansible-security/actions/workflows/quality.yml)
 [![Ansible Molecule Test](https://github.com/MVladislav/ansible-security/actions/workflows/ci.yml/badge.svg)](https://github.com/MVladislav/ansible-security/actions/workflows/ci.yml)
 
 - [Security](#security)
@@ -11,12 +11,14 @@
 
 ---
 
-You can checkout [MVladislav - ansible-env-setup - playbooks](https://github.com/MVladislav/ansible-env-setup/tree/main/playbooks) for how i use it in general.
+See the [ansible-env-setup playbooks](https://github.com/MVladislav/ansible-env-setup/tree/main/playbooks) for examples of using this role.
 
-Tested with:
+Molecule CI scenarios:
 
 - Ubuntu 24.04
 - Ubuntu 26.04
+
+CI runs each listed scenario. Run these scenarios locally before applying role changes to real hosts.
 
 ## Role Variables
 
@@ -80,4 +82,4 @@ Developed and tested with Ansible 2.16 or newer (`systemd_service` requires ansi
 
 ## License
 
-MIT
+MIT. See [LICENCE](LICENCE).

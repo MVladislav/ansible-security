@@ -19,7 +19,7 @@ scenarios, ad-hoc playbook, `--check` run).
 
 - [ ] `molecule test -s ubuntu2404`
 - [ ] `molecule test -s ubuntu2604`
-- [ ] `pre-commit run --all-files`
+- [ ] `prek run --all-files`
 
 ## Checklist:
 

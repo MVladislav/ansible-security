@@ -17,7 +17,7 @@ config).
 
 ## Commands
 
-- Lint/format checks: `pre-commit run --all-files`
+- Lint/format checks: `prek run --all-files`
 - Molecule test (needs Docker): `molecule test -s ubuntu2404` or `molecule test -s ubuntu2604`
 - YAML lint: `yamllint .`
 - Ansible lint: `ansible-lint`
